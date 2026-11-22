@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 中性白：纯白卡片浮在极浅的灰白纸底上，点缀色只有墨蓝 + 删除红 */
+:root {
+  --background: #fafafa;
+  --foreground: #181818;
+  --card: #ffffff;
+  --card-foreground: #181818;
+  --popover: #ffffff;
+  --popover-foreground: #181818;
+  --primary: #2b4a63;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #181818;
+  --muted: #f4f4f4;
+  --muted-foreground: #6b6b6b;
+  --accent: #eef2f5;
+  --accent-foreground: #2b4a63;
+  --destructive: #b3261e;
+  --status-ok: #1e7b45;
+  --status-ok-foreground: #ffffff;
+  --destructive-foreground: #ffffff;
+  --border: #e7e7e7;
+  --input: #d7d7d7;
+  --ring: #2b4a63;
+
+  /* 模块主题色：彩虹一套，白底上文字均 >= 4.5:1 */
+  --m-timeline: #4d7c0f;
+  --m-graph: #374151;
+  --m-place: #1d4ed8;
+  --m-transport: #0e7490;
+  --m-lodging: #7e22ce;
+  --m-lodging-text: #6b21a8;
+  --m-activity: #c2410c;
+  --m-activity-text: #9a3412;
+  --m-note: #be185d;
+  --m-fg: #ffffff;
+
+  /* 记账图表的七档色 */
+  --exp-1: #7e22ce;
+  --exp-2: #0e7490;
+  --exp-3: #2563eb;
+  --exp-4: #c2410c;
+  --exp-5: #4d7c0f;
+  --exp-6: #a16207;
+  --exp-7: #be185d;
+
+  /* 地图选点 */
+  --area-surf: rgb(255 255 255 / 88%);
+  --area-surf-strong: rgb(255 255 255 / 92%);
+  --area-label: #334155;
+  --area-label-strong: #1f2937;
+  --area-label-halo: rgb(255 255 255 / 90%);
+  --radius: 0.875rem;
+
+  --ink-2: #4a4a4a;
+  --line-2: #d7d7d7;
+  --shadow-1: 0 1px 2px rgb(20 20 20 / 0.05), 0 4px 14px -6px rgb(20 20 20 / 0.12);
+  --shadow-2: 0 2px 6px rgb(20 20 20 / 0.06), 0 18px 40px -18px rgb(20 20 20 / 0.28);
+}
+
+.dark {
+  --background: #131313;
+
+  --m-timeline: #a3e635;
+  --m-graph: #9ca3af;
+  --m-place: #93c5fd;
+  --m-transport: #67e8f9;
+  --m-lodging: #c4b5fd;
+  --m-lodging-text: #c4b5fd;
+  --m-activity: #fdba74;
+  --m-activity-text: #fdba74;
+  --m-note: #fda4af;
+  --m-fg: #0b0b0b;
+
+  --exp-1: #a78bfa;
+  --exp-2: #22d3ee;
+  --exp-3: #60a5fa;
+  --exp-4: #fb923c;
+  --exp-5: #a3e635;
+  --exp-6: #fbbf24;
+  --exp-7: #fb7185;
+
+  --area-surf: rgb(20 24 30 / 88%);
+  --area-surf-strong: rgb(20 24 30 / 92%);
+  --area-label: #cbd5e1;
+  --area-label-strong: #e2e8f0;
+  --area-label-halo: rgb(0 0 0 / 75%);
+  --foreground: #f0f0f0;
+  --card: #1b1b1b;
+  --card-foreground: #f0f0f0;
+  --popover: #1d1d1d;
+  --popover-foreground: #f0f0f0;
+  --primary: #9dbdd4;
+  --primary-foreground: #101820;
+  --secondary: #232323;
+  --secondary-foreground: #f0f0f0;
+  --muted: #232323;
+  --muted-foreground: #9a9a9a;
+  --accent: #1c2733;
+  --accent-foreground: #c3d6e2;
+  --destructive: #d0664e;
+  --destructive-foreground: #141414;
+  --status-ok: #4fae7f;
+  --status-ok-foreground: #0d1f16;
+  --border: #2c2c2c;
+  --input: #383838;
+  --ring: #9dbdd4;
+
+  --ink-2: #c8c8c8;
+  --line-2: #383838;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 14px -6px rgb(0 0 0 / 0.5);
+  --shadow-2: 0 2px 6px rgb(0 0 0 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink-2: var(--ink-2);
+  --color-line-2: var(--line-2);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  /* 全站一种字体：Noto Sans SC（本地 woff2，按 unicode-range 分片，只加载用到的片） */
+  --font-sans: 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-num: var(--font-sans);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* 大字标题再收紧一点，弥补单字体下缺少的体型对比 */
+  h1 {
+    font-weight: 650;
+  }
+}
+
+@layer components {
+  /* 等宽数字：日期、天数、计数（同一个字体，只切数字特性） */
+  .num {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* 小号全大写标签 */
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.22em] text-muted-foreground uppercase;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-1);
+  }
+
+  .shadow-lift {
+    box-shadow: var(--shadow-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 手机上地点模块：隐藏原生滚动条（横向用下面的小圆点指示，纵向直接不要） */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

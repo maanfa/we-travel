@@ -1,0 +1,21 @@
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "data/**",
+    "screenshots/**",
+    "packages/cli/dist/**",
+    "packages/cli/build/**",
+    "packages/cli/bundle/**",
+    "packages/core/dist/**"
+  ]
+}

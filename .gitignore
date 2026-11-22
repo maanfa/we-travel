@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# 构建产物
+packages/core/dist/
+packages/cli/build/
+packages/cli/bundle/

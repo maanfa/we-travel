@@ -1,0 +1,32 @@
+{
+  "name": "@maanfa/wetravel-cli",
+  "version": "1.0.0-rc1",
+  "description": "个人旅行规划 WebUI：本地起服务，JSON 目录存数据，手机扫码查阅",
+  "license": "MIT",
+  "bin": {
+    "wetravel": "bin/wetravel.js"
+  },
+  "files": [
+    "bin",
+    "build",
+    "dist/web"
+  ],
+  "type": "module",
+  "main": "./build/cli.js",
+  "exports": {
+    "types": "./build/cli.d.ts",
+    "default": "./build/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/wetravel.js serve",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "@maanfa/wetravel-core": "workspace:*",
+    "hono": "^4.6.14"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

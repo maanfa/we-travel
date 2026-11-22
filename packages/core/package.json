@@ -1,0 +1,28 @@
+{
+  "name": "@maanfa/wetravel-core",
+  "version": "1.0.0-rc1",
+  "description": "JSON 目录存储、schema 与类型定义（TypeScript 源码，Node 原生运行）",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./store": {
+      "types": "./dist/store.d.ts",
+      "default": "./dist/store.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "wetravel-workspace",
+  "version": "1.0.0-rc1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @maanfa/wetravel-web dev",
+    "build": "pnpm --filter @maanfa/wetravel-web build && pnpm build:core && pnpm build:cli",
+    "release": "node scripts/release.mjs",
+    "serve": "node packages/cli/bin/wetravel.js serve",
+    "start": "pnpm build && pnpm serve",
+    "e2e": "node scripts/e2e-core.mjs && node scripts/e2e-data.mjs",
+    "metro:check": "node scripts/check-metro.mjs",
+    "metro:preview": "node scripts/metro-preview.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:core": "tsc -p packages/core/tsconfig.build.json",
+    "build:cli": "tsc -p packages/cli/tsconfig.build.json",
+    "lint": "oxlint .",
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "0.25.12",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.3.1"
+}
