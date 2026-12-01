@@ -4,6 +4,24 @@
 
 ## 1.0
 
+### 1.0.0-rc3 — 2026-12-02
+
+**变更**
+
+- `wetravel` 可直接携带启动选项，例如 `wetravel -p 8080`；原有 `wetravel serve` 写法仍可用。
+- Windows 启动提示改用 PowerShell，防火墙规则仅放行专用网络中的本地子网。
+- README 补充 Bun、pnpm、Yarn 和 npm 安装方式。
+
+### 1.0.0-rc2 — 2026-12-02
+
+修 rc1 的导入/导出丢图问题。
+
+**修复**
+
+- `wetravel import` 现在会把 ZIP 里的 `trips/<id>/attachments/` 一并还原到行程目录，导入后照片不再 404；行程 id 被重映射（重名副本）时附件跟着新目录走。
+- `wetravel export` 现在把附件目录一起打进 ZIP，导出的备份自带照片，不再只有两个 JSON。
+- 附件文件名走白名单校验（拒绝 `../` 之类的路径穿越），单趟最多 200 个附件；老的无附件 ZIP 仍可导入。
+
 ### 1.0.0-rc1 — 2026-11-23
 
 首个 release candidate，功能冻结，之后只修 bug。

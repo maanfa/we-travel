@@ -10,6 +10,9 @@ const tripDir = (dir: string, id: string): string => path.join(tripsRoot(dir), i
 
 const ID_RE = /^[A-Za-z0-9_-]+$/
 const ENTRY_RE = /^trips\/([A-Za-z0-9_-]+)\/(trip|items)\.json$/
+const ATTACHMENT_RE = /^trips\/([A-Za-z0-9_-]+)\/attachments\/([A-Za-z0-9][A-Za-z0-9._-]*)$/
+const ATTACHMENT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+const MAX_ATTACHMENTS = 200
 
 export const MANIFEST_NAME = 'wetravel-export.json'
 
@@ -32,6 +35,28 @@ function isEnoent(error: unknown): boolean {
     error !== null &&
     (error as NodeJS.ErrnoException).code === 'ENOENT'
   )
+}
+
+/** 读一趟行程的附件（照片）。目录不存在时返回空。 */
+async function readAttachments(dir: string): Promise<[string, Uint8Array][]> {
+  let names: string[]
+  try {
+    names = await fs.readdir(dir)
+  } catch (error) {
+    if (isEnoent(error)) return []
+    throw error
+  }
+  const out: [string, Uint8Array][] = []
+  for (const name of names.slice(0, MAX_ATTACHMENTS)) {
+    if (!ATTACHMENT_NAME_RE.test(name)) continue
+    try {
+      out.push([name, await fs.readFile(path.join(dir, name))])
+    } catch (error) {
+      if (isEnoent(error)) continue
+      throw error
+    }
+  }
+  return out
 }
 
 async function readJson<T>(file: string, fallback: T | null = null): Promise<T | null> {
@@ -91,6 +116,9 @@ export async function exportTrips(
     })
     files[`trips/${id}/trip.json`] = strToU8(JSON.stringify(trip, null, 2) + '\n')
     files[`trips/${id}/items.json`] = strToU8(JSON.stringify(itemsDoc, null, 2) + '\n')
+    for (const [name, bytes] of await readAttachments(path.join(base, 'attachments'))) {
+      files[`trips/${id}/attachments/${name}`] = bytes
+    }
     manifest.trips.push({ id, title: trip.title ?? '' })
   }
 
@@ -198,6 +226,17 @@ export async function importArchive(
     byTrip.set(id, bucket)
   }
 
+  const filesByTrip = new Map<string, Map<string, Uint8Array>>()
+  for (const [name, bytes] of Object.entries(entries)) {
+    const match = ATTACHMENT_RE.exec(name)
+    if (!match) continue
+    const [, id, file] = match
+    const bucket = filesByTrip.get(id) ?? new Map<string, Uint8Array>()
+    if (bucket.size >= MAX_ATTACHMENTS) continue
+    bucket.set(file, bytes)
+    filesByTrip.set(id, bucket)
+  }
+
   if (!byTrip.size) throw new Error('压缩包里没有找到行程数据')
 
   const existing = new Set(await listTripIds(dir))
@@ -237,6 +276,15 @@ export async function importArchive(
     const base = tripDir(dir, trip.id)
     await writeJson(path.join(base, 'trip.json'), trip)
     await writeJson(path.join(base, 'items.json'), itemsDoc)
+
+    const attachments = filesByTrip.get(sourceId)
+    if (attachments?.size) {
+      const attDir = path.join(base, 'attachments')
+      await fs.mkdir(attDir, { recursive: true })
+      for (const [file, bytes] of attachments) {
+        await fs.writeFile(path.join(attDir, file), bytes)
+      }
+    }
 
     existing.add(trip.id)
     itemCount += itemsDoc.items.length

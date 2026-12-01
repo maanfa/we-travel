@@ -19,8 +19,8 @@ screenshots/      README 用图
 
 | 产物                                 | 说明                                                       |
 | ------------------------------------ | ---------------------------------------------------------- |
-| npm 包 `@maanfa/wetravel`            | 命令行工具，`wetravel serve` 起服务并打开内置 WebUI        |
-| `dist/maanfa-wetravel-1.0.0-rc1.tgz` | 打包好的安装包，零运行时依赖，约 6 MB；`pnpm release` 生成 |
+| npm 包 `@maanfa/wetravel`            | 命令行工具，`wetravel` 启动服务并提供 WebUI        |
+| `dist/maanfa-wetravel-1.0.0-rc3.tgz` | 打包好的安装包，零运行时依赖，约 6 MB；`pnpm release` 生成 |
 | `packages/cli/dist/web`              | 前端构建产物，已经打进上面那个安装包                       |
 
 每个版本做了什么、已知限制，见 [CHANGELOG.md](CHANGELOG.md)。
@@ -42,27 +42,24 @@ screenshots/      README 用图
 
 ### 安装
 
-从安装包装（推荐先这么试）：
+先装 Node.js 24 或更新版本，再任选一种包管理器安装预发布版：
 
 ```bash
-npm install -g ./maanfa-wetravel-1.0.0-rc1.tgz
+bun add -g @maanfa/wetravel@rc
+pnpm add -g @maanfa/wetravel@rc
+npm install -g @maanfa/wetravel@rc
 ```
 
-只想装在某个项目里：
-
-```bash
-npm install ./maanfa-wetravel-1.0.0-rc1.tgz
-npx @maanfa/wetravel serve
-```
+Yarn Classic（1.x）支持全局安装：`yarn global add @maanfa/wetravel@rc`。Yarn 2 及以上没有 `yarn global`，可在项目目录运行 `yarn add @maanfa/wetravel@rc`，再用 `yarn wetravel` 启动；也可用 `yarn dlx @maanfa/wetravel@rc` 临时运行。
 
 ### 启动
 
 ```bash
-wetravel serve                    # 默认端口 7788
-wetravel serve -p 8080 --data D:/trips
+wetravel                         # 默认端口 7788
+wetravel -p 8080 --data D:/trips  # 指定端口和数据目录
 ```
 
-启动后终端会打印三个地址：本机地址，加两个局域网地址。手机连同一个 Wi-Fi，直接打开局域网那个地址就能看。
+也可以显式写 `wetravel serve`。启动后终端会打印本机地址及可用的局域网地址。手机和电脑连同一局域网后，在首页打开「手机」面板，扫码或复制配对链接，只读查阅行程。
 
 - 默认数据目录：`~/.wetravel/data`（Windows 是 `C:\Users\你\.wetravel\data`）
 - 想换目录用 `--data`，指向任何空目录即可，第一次启动会自动建好结构
@@ -115,6 +112,16 @@ wetravel serve -p 8080 --data D:/trips
 - 「导入」认这个 ZIP，换电脑时用它搬数据
 - 首页「手机」出一个二维码，手机扫码进同一份数据。局域网访问是只读的，要写只能在这一台电脑上改
 - 命令行也能导：`wetravel export --trip <id>`、`wetravel import <zip>`
+
+### Windows 手机连不上
+
+手机和电脑处于同一可信局域网，但手机浏览器也打不开电脑上的 WeTravel 时，可用管理员 PowerShell 放行入站。此规则只适用于 Windows 的专用网络配置和本地子网，不用关闭防火墙。
+
+```powershell
+New-NetFirewallRule -DisplayName "WeTravel 7788 局域网" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 7788 -RemoteAddress LocalSubnet -Profile Private
+```
+
+如果启动时指定了其他端口，把命令里的 `7788` 换成实际端口。放行后用手机浏览器访问电脑端显示的局域网地址，再重试配对。
 
 ## 开发
 

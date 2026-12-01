@@ -1,6 +1,6 @@
 {
   "name": "@maanfa/wetravel-core",
-  "version": "1.0.0-rc1",
+  "version": "1.0.0-rc3",
   "description": "JSON 目录存储、schema 与类型定义（TypeScript 源码，Node 原生运行）",
   "license": "MIT",
   "files": [

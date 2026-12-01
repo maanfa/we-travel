@@ -30,7 +30,7 @@ const HELP = `
   wetravel ${VERSION}
 
   用法:
-    wetravel serve [选项]      启动本地 WebUI
+    wetravel [选项]            启动本地 WebUI（也可写 wetravel serve）
     wetravel export [选项]     把行程打包成 ZIP
     wetravel import <zip>      从 ZIP 导入行程
     wetravel where             打印当前数据目录
@@ -83,10 +83,10 @@ async function serveCommand(args: string[]): Promise<void> {
   const lan = localAddresses(info.port)
   for (const url of lan) console.log(`  局域网    ${url}`)
   if (process.platform === 'win32' && lan.length) {
-    console.log(`\n  手机连不上时，多半是 Windows 防火墙拦了入站 ${info.port} 端口。`)
-    console.log(`  以管理员身份运行一次下面这条命令即可（只需一次）：\n`)
+    console.log(`\n  手机同网但连不上时，可检查 Windows 防火墙是否阻止了 TCP ${info.port} 入站。`)
+    console.log(`  若当前是可信的专用网络，请用管理员 PowerShell 运行（只需一次）：\n`)
     console.log(
-      `    netsh advfirewall firewall add rule name="wetravel ${info.port}" dir=in action=allow protocol=TCP localport=${info.port}`,
+      `    New-NetFirewallRule -DisplayName "WeTravel ${info.port} 局域网" -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${info.port} -RemoteAddress LocalSubnet -Profile Private`,
     )
   }
   console.log(`\n  按 Ctrl+C 停止\n`)
@@ -139,7 +139,12 @@ async function importCommand(args: string[]): Promise<void> {
 }
 
 export async function main(argv: string[]): Promise<void> {
-  const [command = 'serve', ...rest] = argv
+  const [first, ...rest] = argv
+  if (first === undefined || (first.startsWith('-') && !['--help', '-h'].includes(first))) {
+    await serveCommand(argv)
+    return
+  }
+  const command = first
 
   if (['help', '--help', '-h'].includes(command)) {
     console.log(HELP)
